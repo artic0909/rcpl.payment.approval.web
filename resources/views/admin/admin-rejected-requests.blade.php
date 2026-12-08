@@ -356,6 +356,15 @@
                                                             </td>
                                                             <td><strong class="text-danger" style="white-space: normal; word-wrap: break-word; max-width: 130px; line-height: 1.2;">{{ $request->remarks?? 'No Reason' }}</strong></td>
                                                             <td><span class="badge rounded bg-label-danger fw-bold">{{ $request->status }}</span></td>
+                                                            <td>
+                                                                <p class="m-0"><strong>{{ $request->vendor_name }}</strong></p>
+                                                                <p class="m-0" style="text-transform: uppercase;">CD: <strong>{{ $request->vendor_code }}</strong></p>
+                                                                <!-- <p class="m-0">Acc: <strong>{{ $request->party_account_number }}</strong></p>
+                                                                <p class="m-0">IFSC: <strong>{{ $request->party_ifsc_code }}</strong></p>
+                                                                <p class="m-0">Bank: <strong>{{ $request->party_bank_name }}</strong></p>
+                                                                <p class="m-0">Branch: <strong>{{ $request->party_bank_branch_name }}</strong></p> -->
+                                                            </td>
+                                                            <td><span class="badge rounded bg-label-danger  fw-bold">₹ {{ number_format($request->amount, 2) }}</span></td>
                                                             <td><span class="badge rounded bg-label-primary  fw-bold" style="white-space: normal; word-wrap: break-word; max-width: 130px; line-height: 1.2;">{{ $request->site_name }}</span></td>
                                                             <td>
                                                                 @if(!empty($request->request_for))
@@ -372,15 +381,6 @@
                                                                 <p class="m-0" style="white-space: normal; word-wrap: break-word; max-width: 130px;">
                                                                     <small>{{ $request->item_description }}</small>
                                                                 </p>
-                                                            </td>
-                                                            <td><span class="badge rounded bg-label-danger  fw-bold">₹ {{ number_format($request->amount, 2) }}</span></td>
-                                                            <td>
-                                                                <p class="m-0"><strong>{{ $request->vendor_name }}</strong></p>
-                                                                <p class="m-0" style="text-transform: uppercase;">CD: <strong>{{ $request->vendor_code }}</strong></p>
-                                                                <!-- <p class="m-0">Acc: <strong>{{ $request->party_account_number }}</strong></p>
-                                                                <p class="m-0">IFSC: <strong>{{ $request->party_ifsc_code }}</strong></p>
-                                                                <p class="m-0">Bank: <strong>{{ $request->party_bank_name }}</strong></p>
-                                                                <p class="m-0">Branch: <strong>{{ $request->party_bank_branch_name }}</strong></p> -->
                                                             </td>
                                                             <td>
                                                                 <p class="m-0">{{ $request->user->name }}</p>
