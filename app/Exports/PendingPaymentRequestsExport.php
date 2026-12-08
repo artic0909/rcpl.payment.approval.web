@@ -14,6 +14,11 @@ class PendingPaymentRequestsExport extends BasePaymentRequestsExport
         return $this->applyFilters($query);
     }
 
+    protected function amountColumn(): string
+    {
+        return 'C';
+    }
+
     public function headings(): array
     {
         return [

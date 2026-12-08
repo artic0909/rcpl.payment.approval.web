@@ -15,6 +15,11 @@ class DonePaymentRequestsExport extends BasePaymentRequestsExport
         return $this->applyFilters($query);
     }
 
+    protected function amountColumn(): string
+    {
+        return 'D';
+    }
+
     public function headings(): array
     {
         return [

@@ -5,12 +5,13 @@ namespace App\Exports;
 use Illuminate\Database\Eloquent\Builder;
 use Maatwebsite\Excel\Concerns\FromQuery;
 use Maatwebsite\Excel\Concerns\ShouldAutoSize;
+use Maatwebsite\Excel\Concerns\WithColumnFormatting;
 use Maatwebsite\Excel\Concerns\WithHeadings;
 use Maatwebsite\Excel\Concerns\WithMapping;
 use Maatwebsite\Excel\Concerns\WithStyles;
 use PhpOffice\PhpSpreadsheet\Worksheet\Worksheet;
 
-abstract class BasePaymentRequestsExport implements FromQuery, WithHeadings, WithMapping, WithStyles, ShouldAutoSize
+abstract class BasePaymentRequestsExport implements FromQuery, WithHeadings, WithMapping, WithStyles, ShouldAutoSize, WithColumnFormatting
 {
     protected array $filters;
 
@@ -83,6 +84,15 @@ abstract class BasePaymentRequestsExport implements FromQuery, WithHeadings, Wit
         $code = $request->vendor_code ? strtoupper($request->vendor_code) : 'N/A';
 
         return "{$name} (CD: {$code})";
+    }
+
+    abstract protected function amountColumn(): string;
+
+    public function columnFormats(): array
+    {
+        return [
+            $this->amountColumn() => '"₹" #,##0.00',
+        ];
     }
 
     public function styles(Worksheet $sheet)

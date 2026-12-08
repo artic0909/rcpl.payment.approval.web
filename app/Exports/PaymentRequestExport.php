@@ -4,10 +4,11 @@ namespace App\Exports;
 
 use App\Models\PaymentApproval;
 use Maatwebsite\Excel\Concerns\FromCollection;
+use Maatwebsite\Excel\Concerns\WithColumnFormatting;
 use Maatwebsite\Excel\Concerns\WithHeadings;
 use Maatwebsite\Excel\Concerns\WithMapping;
 
-class PaymentRequestExport implements FromCollection, WithHeadings, WithMapping
+class PaymentRequestExport implements FromCollection, WithHeadings, WithMapping, WithColumnFormatting
 {
     private $serial = 0;
 
@@ -58,6 +59,13 @@ class PaymentRequestExport implements FromCollection, WithHeadings, WithMapping
             'Remarks',
             'Vendor Details',
             'Staff Details',
+        ];
+    }
+
+    public function columnFormats(): array
+    {
+        return [
+            'G' => '"₹" #,##0.00',
         ];
     }
 
