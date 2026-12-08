@@ -336,14 +336,13 @@
                                                             <th scope="col">Date</th>
                                                             <th scope="col">Reason</th>
                                                             <th scope="col">Approval Status</th>
-                                                            <th scope="col">Payment Status</th>
+                                                            <th scope="col">Vendor Details</th>
+                                                            <th scope="col">Amount</th>
                                                             <th scope="col">Site Name</th>
                                                             <th scope="col">Request For</th>
                                                             <th scope="col">Item Description</th>
-                                                            <th scope="col">Amount</th>
-                                                            <th scope="col">Vendor Details</th>
                                                             <th scope="col">Staff Details</th>
-                                                            <th scope="col">Actions</th>
+                                                            <th scope="col">PDF</th>
                                                         </tr>
                                                     </thead>
                                                     <tbody>
@@ -357,7 +356,6 @@
                                                             </td>
                                                             <td><strong class="text-danger" style="white-space: normal; word-wrap: break-word; max-width: 130px; line-height: 1.2;">{{ $request->remarks?? 'No Reason' }}</strong></td>
                                                             <td><span class="badge rounded bg-label-danger fw-bold">{{ $request->status }}</span></td>
-                                                            <td><span class="badge rounded bg-label-warning fw-bold">{{ $request->payment_status }}</span></td>
                                                             <td><span class="badge rounded bg-label-primary  fw-bold" style="white-space: normal; word-wrap: break-word; max-width: 130px; line-height: 1.2;">{{ $request->site_name }}</span></td>
                                                             <td>
                                                                 @if(!empty($request->request_for))
