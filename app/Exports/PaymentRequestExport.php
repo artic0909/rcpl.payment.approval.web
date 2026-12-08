@@ -38,7 +38,7 @@ class PaymentRequestExport implements FromCollection, WithHeadings, WithMapping
             ucfirst($item->payment_status ?? 'pending'),  
             $requestFor,
             $item->item_description ?? '',        
-            '₹ ' . number_format($item->amount, 2),
+            (float) ($item->amount ?? 0),
             $item->remarks ?? '',               
             "Vendor Name: {$item->vendor_name}, Code: {$item->vendor_code}",
             $staffDetails,

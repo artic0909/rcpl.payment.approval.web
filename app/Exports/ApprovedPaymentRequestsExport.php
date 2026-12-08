@@ -35,7 +35,7 @@ class ApprovedPaymentRequestsExport extends BasePaymentRequestsExport
         return [
             $this->formatDate($request),
             $this->formatVendorDetails($request),
-            '₹ ' . number_format($request->amount, 2),
+            (float) ($request->amount ?? 0),
             $request->site_name ?? 'N/A',
             $this->formatRequestFor($request),
             $request->item_description ?? 'N/A',

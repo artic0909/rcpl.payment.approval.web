@@ -35,7 +35,7 @@ class DonePaymentRequestsExport extends BasePaymentRequestsExport
             $this->formatDate($request),
             $request->site_name ?? 'N/A',
             $this->formatVendorDetails($request),
-            '₹ ' . number_format($request->amount, 2),
+            (float) ($request->amount ?? 0),
             $this->formatRequestFor($request),
             $request->item_description ?? 'N/A',
             $request->user->name ?? 'N/A',

@@ -36,7 +36,7 @@ class RejectedPaymentRequestsExport extends BasePaymentRequestsExport
             $this->formatDate($request),
             $request->remarks ?? 'No Reason',
             $this->formatVendorDetails($request),
-            '₹ ' . number_format($request->amount, 2),
+            (float) ($request->amount ?? 0),
             $request->site_name ?? 'N/A',
             $this->formatRequestFor($request),
             $request->item_description ?? 'N/A',
