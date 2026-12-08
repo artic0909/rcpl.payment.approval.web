@@ -382,13 +382,13 @@
                                                     <thead>
                                                         <tr>
                                                             <th scope="col">Date</th>
-                                                            <th scope="col">Payment Status</th>
                                                             <th scope="col">Vendor Details</th>
                                                             <th scope="col">Amount</th>
                                                             <th scope="col">Site Name</th>
                                                             <th scope="col">Request For</th>
                                                             <th scope="col">Item Description</th>
                                                             <th scope="col">Staff Details</th>
+                                                            <th scope="col">Payment Status</th>
                                                             <th scope="col">Action</th>
                                                         </tr>
                                                     </thead>
@@ -401,7 +401,6 @@
                                                                     <strong style="color: red;">{{ $request->old_request_date->format('d M Y') }}</strong>
                                                                 @endif
                                                             </td>
-                                                            <td><span class="badge rounded bg-label-warning fw-bold">{{ $request->payment_status }}</span></td>
                                                             <td>
                                                                 <p class="m-0"><strong>{{ $request->vendor_name }}</strong></p>
                                                                 <p class="m-0" style="text-transform: uppercase;">CD: <strong>{{ $request->vendor_code }}</strong></p>
@@ -432,6 +431,7 @@
                                                                 <p class="m-0">{{ $request->user->name }}</p>
                                                                 <p class="m-0" style="text-transform: uppercase;">CD: {{ $request->user->staff_code }}</p>
                                                             </td>
+                                                            <td><span class="badge rounded bg-label-warning fw-bold">{{ $request->payment_status }}</span></td>
                                                             <td>
                                                                 <a href="{{ route('admin.payment.pdf.view', $request->id) }}" class="btn btn-warning mb-2"><i class='bx bx-file'></i></a>
                                                                 <button type="button" class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#remark{{ $request->id }}" data-bs-backdrop="static"><i class='bx bx-user-x'></i></button>

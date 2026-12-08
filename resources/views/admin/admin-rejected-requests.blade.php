@@ -319,14 +319,61 @@
                                                 </h5>
                                             </div>
                                         </div>
-                                        <div class="col-sm-5 text-center text-sm-left">
+                                        <div class="col-sm-5 text-center text-sm-right">
                                             <div class="card-body pb-0 px-0 px-md-4">
-                                                <img
-                                                    src="{{ asset('./img/reject.png') }}"
-                                                    height="80"
-                                                    alt="View Badge Get Money" />
+                                                <form method="GET" action="{{ route('admin.rejected-requests') }}" class="form-inline justify-content-end" style="display: flex; align-items: end;" id="filterForm">
+                                                    <div class="form-group mx-2 text-start">
+                                                        <label for="fromDate" class="sr-only">From Date</label>
+                                                        <input
+                                                            type="date"
+                                                            class="form-control form-control-sm"
+                                                            id="fromDate"
+                                                            name="from_date"
+                                                            value="{{ request('from_date') }}"
+                                                            placeholder="From Date">
+                                                    </div>
+                                                    <div class="form-group mx-2 text-start">
+                                                        <label for="toDate" class="sr-only">To Date</label>
+                                                        <input
+                                                            type="date"
+                                                            class="form-control form-control-sm"
+                                                            id="toDate"
+                                                            name="to_date"
+                                                            value="{{ request('to_date') }}"
+                                                            placeholder="To Date">
+                                                    </div>
+                                                    <button type="submit" class="btn btn-primary btn-sm mx-2">
+                                                        <i class="fas fa-filter"></i> Filter
+                                                    </button>
+                                                    <button type="button" class="btn btn-success btn-sm mx-2" onclick="exportData()">
+                                                        <i class="fas fa-file-excel"></i> Export
+                                                    </button>
+                                                    <a href="{{ route('admin.rejected-requests') }}" class="btn btn-secondary btn-sm mx-2">
+                                                        <i class="fas fa-redo"></i> Reset
+                                                    </a>
+                                                </form>
                                             </div>
                                         </div>
+
+                                        <script>
+                                            function exportData() {
+                                                const fromDate = document.getElementById('fromDate').value;
+                                                const toDate = document.getElementById('toDate').value;
+                                                const date = '{{ request("date") }}';
+                                                const search = '{{ request("search") }}';
+
+                                                let exportUrl = '{{ route("admin.rejected.requests.export") }}?';
+                                                const params = [];
+
+                                                if (fromDate) params.push(`from_date=${encodeURIComponent(fromDate)}`);
+                                                if (toDate) params.push(`to_date=${encodeURIComponent(toDate)}`);
+                                                if (date) params.push(`date=${encodeURIComponent(date)}`);
+                                                if (search) params.push(`search=${encodeURIComponent(search)}`);
+
+                                                exportUrl += params.join('&');
+                                                window.location.href = exportUrl;
+                                            }
+                                        </script>
 
                                         <div class="col-12">
                                             <div class="card-footer text-end">
@@ -335,13 +382,13 @@
                                                         <tr>
                                                             <th scope="col">Date</th>
                                                             <th scope="col">Reason</th>
-                                                            <th scope="col">Approval Status</th>
                                                             <th scope="col">Vendor Details</th>
                                                             <th scope="col">Amount</th>
                                                             <th scope="col">Site Name</th>
                                                             <th scope="col">Request For</th>
                                                             <th scope="col">Item Description</th>
                                                             <th scope="col">Staff Details</th>
+                                                            <th scope="col">Approval Status</th>
                                                             <th scope="col">PDF</th>
                                                         </tr>
                                                     </thead>
@@ -355,7 +402,6 @@
                                                                 @endif
                                                             </td>
                                                             <td><strong class="text-danger" style="white-space: normal; word-wrap: break-word; max-width: 130px; line-height: 1.2;">{{ $request->remarks?? 'No Reason' }}</strong></td>
-                                                            <td><span class="badge rounded bg-label-danger fw-bold">{{ $request->status }}</span></td>
                                                             <td>
                                                                 <p class="m-0"><strong>{{ $request->vendor_name }}</strong></p>
                                                                 <p class="m-0" style="text-transform: uppercase;">CD: <strong>{{ $request->vendor_code }}</strong></p>
@@ -386,6 +432,7 @@
                                                                 <p class="m-0">{{ $request->user->name }}</p>
                                                                 <p class="m-0" style="text-transform: uppercase;">CD: {{ $request->user->staff_code }}</p>
                                                             </td>
+                                                            <td><span class="badge rounded bg-label-danger fw-bold">{{ $request->status }}</span></td>
                                                             <td>
                                                                 <a href="{{ route('admin.payment.pdf.view', $request->id) }}" class="btn btn-danger mb-2"><i class='bx bx-file'></i></a>
                                                             </td>

@@ -32,8 +32,10 @@ Route::middleware(['auth:admin'])->group(function () {
     Route::get('/admin/approved-requests', [AdminController::class, 'adminApprovedRequestsView'])->name('admin.approved-requests');
 
 
+    Route::get('/admin/rejected-requests/export', [AdminController::class, 'exportRejectedRequests'])->name('admin.rejected.requests.export');
     Route::get('/admin/rejected-requests', [AdminController::class, 'adminRejectedRequestsView'])->name('admin.rejected-requests');
     Route::get('/admin/all-requests', [AdminController::class, 'adminAllRequestsView'])->name('admin.all-requests');
+    Route::get('/admin/payments-done/export', [AdminController::class, 'exportDoneRequests'])->name('admin.done.requests.export');
     Route::get('/admin/payments-done', [AdminController::class, 'adminPaymentsDoneView'])->name('admin.done-requests');
     Route::get('/admin/profile', [AdminController::class, 'adminProfileView'])->name('admin.profile');
     Route::post('/admin/profile', [AdminController::class, 'adminUpdateProfile'])->name('admin.profile.update');
